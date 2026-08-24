@@ -1,0 +1,64 @@
+name: Build Android App (.aab & .apk)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Web Assets & Initialize Capacitor
+        run: |
+          # Create web directory and copy index.html
+          mkdir -p www
+          cp index.html www/
+
+          # Initialize Node package and install Capacitor
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+          # Initialize Capacitor project and generate Android native project
+          npx cap init "My Mobile App" "com.example.mymobileapp" --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android App Bundle (.aab) and APK (.apk)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+          ./gradlew assembleRelease
+
+      - name: Upload Android App Bundle (.aab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload APK (.apk)
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
