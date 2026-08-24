@@ -2,311 +2,772 @@
 <html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    >
+
     <title>My Mobile App</title>
-    <!-- Tailwind CSS CDN -->
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
-            darkMode: 'class',
+            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca'
+                            50: "#eef2ff",
+                            100: "#e0e7ff",
+                            500: "#6366f1",
+                            600: "#4f46e5",
+                            700: "#4338ca"
                         }
                     }
                 }
             }
         };
     </script>
+
     <style>
         * {
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
-        input, textarea {
+
+        input,
+        textarea {
             user-select: text;
         }
+
         ::-webkit-scrollbar {
             width: 4px;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
     </style>
 </head>
+
 <body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 h-full flex flex-col font-sans transition-colors duration-200">
 
     <!-- Top App Bar -->
-    <header class="bg-brand-600 dark:bg-gray-800 text-white shadow-md pt-8 pb-3 px-4 flex justify-between items-center sticky top-0 z-20">
+    <header
+        class="bg-brand-600 dark:bg-gray-800 text-white shadow-md pt-8 pb-3 px-4 flex justify-between items-center sticky top-0 z-20"
+    >
         <div class="flex items-center space-x-2">
             <i data-lucide="smartphone" class="w-6 h-6"></i>
-            <h1 id="app-title" class="font-bold text-lg tracking-wide">Task Tracker</h1>
+
+            <h1
+                id="app-title"
+                class="font-bold text-lg tracking-wide"
+            >
+                Task Tracker
+            </h1>
         </div>
-        <button id="theme-toggle" class="p-2 rounded-full hover:bg-brand-700 dark:hover:bg-gray-700 transition" aria-label="Toggle Theme">
-            <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+
+        <button
+            id="theme-toggle"
+            type="button"
+            class="p-2 rounded-full hover:bg-brand-700 dark:hover:bg-gray-700 transition"
+            aria-label="Toggle Theme"
+        >
+            <i
+                data-lucide="moon"
+                id="theme-icon"
+                class="w-5 h-5"
+            ></i>
         </button>
     </header>
 
-    <!-- Main Content Body -->
+    <!-- Main Content -->
     <main class="flex-1 overflow-y-auto p-4 pb-24">
-        
-        <!-- Tab 1: Tasks -->
-        <section id="tab-tasks" class="space-y-4">
-            <form id="task-form" class="flex gap-2">
-                <input type="text" id="task-input" placeholder="Add a new task..." 
-                    class="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm text-sm" required>
-                <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-xl font-medium shadow-md active:scale-95 transition flex items-center justify-center">
-                    <i data-lucide="plus" class="w-5 h-5"></i>
+
+        <!-- Tasks Tab -->
+        <section
+            id="tab-tasks"
+            class="space-y-4"
+        >
+            <form
+                id="task-form"
+                class="flex gap-2"
+            >
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Add a new task..."
+                    class="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm text-sm"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-xl font-medium shadow-md active:scale-95 transition flex items-center justify-center"
+                >
+                    <i
+                        data-lucide="plus"
+                        class="w-5 h-5"
+                    ></i>
                 </button>
             </form>
 
-            <div class="flex justify-between items-center text-xs font-semibold text-gray-500 dark:text-gray-400 px-1">
+            <div
+                class="flex justify-between items-center text-xs font-semibold text-gray-500 dark:text-gray-400 px-1"
+            >
                 <span id="task-count">0 tasks</span>
-                <button id="clear-completed" class="hover:underline text-brand-600 dark:text-brand-400">Clear Completed</button>
+
+                <button
+                    id="clear-completed"
+                    type="button"
+                    class="hover:underline text-brand-600 dark:text-brand-400"
+                >
+                    Clear Completed
+                </button>
             </div>
 
-            <ul id="task-list" class="space-y-2"></ul>
+            <ul
+                id="task-list"
+                class="space-y-2"
+            ></ul>
         </section>
 
-        <!-- Tab 2: Quick Notes -->
-        <section id="tab-notes" class="hidden space-y-4">
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-gray-200 dark:border-gray-700 space-y-3">
-                <h2 class="font-bold text-base text-gray-700 dark:text-gray-200">Quick Pad</h2>
-                <textarea id="notes-textarea" rows="8" placeholder="Type your notes here... They save automatically!"
-                    class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"></textarea>
-                <div class="flex justify-between items-center text-xs text-gray-400">
+        <!-- Notes Tab -->
+        <section
+            id="tab-notes"
+            class="hidden space-y-4"
+        >
+            <div
+                class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm border border-gray-200 dark:border-gray-700 space-y-3"
+            >
+                <h2 class="font-bold text-base text-gray-700 dark:text-gray-200">
+                    Quick Pad
+                </h2>
+
+                <textarea
+                    id="notes-textarea"
+                    rows="8"
+                    placeholder="Type your notes here... They save automatically!"
+                    class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm resize-none"
+                ></textarea>
+
+                <div
+                    class="flex justify-between items-center text-xs text-gray-400"
+                >
                     <span id="save-status">Saved</span>
-                    <button id="clear-notes" class="text-red-500 hover:underline">Clear</button>
+
+                    <button
+                        id="clear-notes"
+                        type="button"
+                        class="text-red-500 hover:underline"
+                    >
+                        Clear
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Tab 3: Settings -->
-        <section id="tab-settings" class="hidden space-y-4">
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 space-y-4">
+        <!-- Settings Tab -->
+        <section
+            id="tab-settings"
+            class="hidden space-y-4"
+        >
+            <div
+                class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-sm border border-gray-200 dark:border-gray-700 space-y-4"
+            >
                 <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl">
+
+                    <div
+                        class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl"
+                    >
                         A
                     </div>
+
                     <div>
-                        <h3 class="font-bold text-base">Android Web App</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Version 1.0.0</p>
+                        <h3 class="font-bold text-base">
+                            Android Web App
+                        </h3>
+
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            Version 1.0.0
+                        </p>
                     </div>
                 </div>
 
                 <hr class="border-gray-100 dark:border-gray-700">
 
                 <div class="space-y-3 text-sm">
-                    <h4 class="font-semibold text-gray-700 dark:text-gray-300">How to use on GitHub:</h4>
-                    <ol class="list-decimal list-inside text-xs text-gray-600 dark:text-gray-400 space-y-1.5 leading-relaxed">
+                    <h4 class="font-semibold text-gray-700 dark:text-gray-300">
+                        How to use on GitHub:
+                    </h4>
+
+                    <ol
+                        class="list-decimal list-inside text-xs text-gray-600 dark:text-gray-400 space-y-1.5 leading-relaxed"
+                    >
                         <li>Create a repository on GitHub.</li>
-                        <li>Upload this file as <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">index.html</code>.</li>
-                        <li>Enable <b>GitHub Pages</b> under Settings.</li>
+
+                        <li>
+                            Upload this file as
+                            <code class="bg-gray-100 dark:bg-gray-700 px-1 rounded">
+                                index.html
+                            </code>.
+                        </li>
+
+                        <li>
+                            Enable <b>GitHub Pages</b> under Settings.
+                        </li>
                     </ol>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 px-6 py-2 flex justify-around items-center z-20 shadow-lg">
-        <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-btn flex flex-col items-center text-brand-600 dark:text-brand-400">
-            <i data-lucide="check-square" class="w-6 h-6"></i>
-            <span class="text-[10px] font-medium mt-1">Tasks</span>
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 inset-x-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 px-6 py-2 flex justify-around items-center z-20 shadow-lg"
+    >
+        <button
+            type="button"
+            onclick="switchTab('tasks')"
+            id="nav-tasks"
+            class="nav-btn flex flex-col items-center text-brand-600 dark:text-brand-400"
+        >
+            <i
+                data-lucide="check-square"
+                class="w-6 h-6"
+            ></i>
+
+            <span class="text-[10px] font-medium mt-1">
+                Tasks
+            </span>
         </button>
-        <button onclick="switchTab('notes')" id="nav-notes" class="nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
-            <i data-lucide="file-text" class="w-6 h-6"></i>
-            <span class="text-[10px] font-medium mt-1">Notes</span>
+
+        <button
+            type="button"
+            onclick="switchTab('notes')"
+            id="nav-notes"
+            class="nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+        >
+            <i
+                data-lucide="file-text"
+                class="w-6 h-6"
+            ></i>
+
+            <span class="text-[10px] font-medium mt-1">
+                Notes
+            </span>
         </button>
-        <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
-            <i data-lucide="settings" class="w-6 h-6"></i>
-            <span class="text-[10px] font-medium mt-1">Settings</span>
+
+        <button
+            type="button"
+            onclick="switchTab('settings')"
+            id="nav-settings"
+            class="nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+        >
+            <i
+                data-lucide="settings"
+                class="w-6 h-6"
+            ></i>
+
+            <span class="text-[10px] font-medium mt-1">
+                Settings
+            </span>
         </button>
     </nav>
 
     <script>
+        // Initialize Lucide icons
         lucide.createIcons();
 
-        let tasks = JSON.parse(localStorage.getItem('app_tasks')) || [
-            { id: 1, text: 'Welcome to your Android HTML App!', completed: false },
-            { id: 2, text: 'Tap the checkmark to complete a task', completed: true }
+        // -----------------------------
+        // TASK DATA
+        // -----------------------------
+
+        let tasks = JSON.parse(
+            localStorage.getItem("app_tasks")
+        ) || [
+            {
+                id: 1,
+                text: "Welcome to your Android HTML App!",
+                completed: false
+            },
+            {
+                id: 2,
+                text: "Tap the checkmark to complete a task",
+                completed: true
+            }
         ];
 
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
+        // -----------------------------
+        // THEME
+        // -----------------------------
+
+        const themeToggleBtn =
+            document.getElementById("theme-toggle");
+
+        const themeIcon =
+            document.getElementById("theme-icon");
 
         function initTheme() {
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-                themeIcon.setAttribute('data-lucide', 'sun');
+            const savedTheme =
+                localStorage.getItem("theme");
+
+            const systemDark =
+                window.matchMedia(
+                    "(prefers-color-scheme: dark)"
+                ).matches;
+
+            const shouldUseDark =
+                savedTheme === "dark" ||
+                (savedTheme === null && systemDark);
+
+            if (shouldUseDark) {
+                document.documentElement.classList.add("dark");
+
+                themeIcon.setAttribute(
+                    "data-lucide",
+                    "sun"
+                );
             } else {
-                document.documentElement.classList.remove('dark');
-                themeIcon.setAttribute('data-lucide', 'moon');
+                document.documentElement.classList.remove("dark");
+
+                themeIcon.setAttribute(
+                    "data-lucide",
+                    "moon"
+                );
             }
+
             lucide.createIcons();
         }
 
-        themeToggleBtn.addEventListener('click', function() {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-            lucide.createIcons();
-        });
+        themeToggleBtn.addEventListener(
+            "click",
+            function () {
+                const isDark =
+                    document.documentElement.classList.toggle(
+                        "dark"
+                    );
+
+                localStorage.setItem(
+                    "theme",
+                    isDark ? "dark" : "light"
+                );
+
+                themeIcon.setAttribute(
+                    "data-lucide",
+                    isDark ? "sun" : "moon"
+                );
+
+                lucide.createIcons();
+            }
+        );
+
+        // -----------------------------
+        // TAB NAVIGATION
+        // -----------------------------
 
         function switchTab(tabName) {
-            const tabs = ['tasks', 'notes', 'settings'];
+            const tabs = [
+                "tasks",
+                "notes",
+                "settings"
+            ];
+
             const titles = {
-                tasks: 'Task Tracker',
-                notes: 'Quick Notes',
-                settings: 'App Settings'
+                tasks: "Task Tracker",
+                notes: "Quick Notes",
+                settings: "App Settings"
             };
 
-            tabs.forEach(function(t) {
-                const tabEl = document.getElementById('tab-' + t);
-                const navEl = document.getElementById('nav-' + t);
-                
-                if (t === tabName) {
-                    tabEl.classList.remove('hidden');
-                    navEl.className = 'nav-btn flex flex-col items-center text-brand-600 dark:text-brand-400';
+            tabs.forEach(function (tab) {
+                const tabElement =
+                    document.getElementById(
+                        "tab-" + tab
+                    );
+
+                const navElement =
+                    document.getElementById(
+                        "nav-" + tab
+                    );
+
+                if (!tabElement || !navElement) {
+                    return;
+                }
+
+                if (tab === tabName) {
+                    tabElement.classList.remove(
+                        "hidden"
+                    );
+
+                    navElement.className =
+                        "nav-btn flex flex-col items-center text-brand-600 dark:text-brand-400";
                 } else {
-                    tabEl.classList.add('hidden');
-                    navEl.className = 'nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300';
+                    tabElement.classList.add(
+                        "hidden"
+                    );
+
+                    navElement.className =
+                        "nav-btn flex flex-col items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-300";
                 }
             });
 
-            document.getElementById('app-title').textContent = titles[tabName];
+            document.getElementById(
+                "app-title"
+            ).textContent = titles[tabName];
         }
 
-        const taskForm = document.getElementById('task-form');
-        const taskInput = document.getElementById('task-input');
-        const taskList = document.getElementById('task-list');
-        const taskCount = document.getElementById('task-count');
-        const clearCompletedBtn = document.getElementById('clear-completed');
+        // -----------------------------
+        // TASK ELEMENTS
+        // -----------------------------
+
+        const taskForm =
+            document.getElementById("task-form");
+
+        const taskInput =
+            document.getElementById("task-input");
+
+        const taskList =
+            document.getElementById("task-list");
+
+        const taskCount =
+            document.getElementById("task-count");
+
+        const clearCompletedBtn =
+            document.getElementById("clear-completed");
+
+        // -----------------------------
+        // SAVE TASKS
+        // -----------------------------
 
         function saveTasks() {
-            localStorage.setItem('app_tasks', JSON.stringify(tasks));
+            localStorage.setItem(
+                "app_tasks",
+                JSON.stringify(tasks)
+            );
+
             renderTasks();
         }
 
+        // -----------------------------
+        // RENDER TASKS
+        // -----------------------------
+
         function renderTasks() {
-            taskList.innerHTML = '';
-            
+            taskList.innerHTML = "";
+
             if (tasks.length === 0) {
-                const emptyLi = document.createElement('li');
-                emptyLi.className = 'text-center py-8 text-gray-400 text-sm';
-                emptyLi.textContent = 'No tasks yet! Add one above.';
+                const emptyLi =
+                    document.createElement("li");
+
+                emptyLi.className =
+                    "text-center py-8 text-gray-400 text-sm";
+
+                emptyLi.textContent =
+                    "No tasks yet! Add one above.";
+
                 taskList.appendChild(emptyLi);
             } else {
-                tasks.forEach(function(task) {
-                    const li = document.createElement('li');
-                    li.className = 'flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 transition ' + (task.completed ? 'opacity-60' : '');
-                    
-                    const leftDiv = document.createElement('div');
-                    leftDiv.className = 'flex items-center space-x-3 flex-1 overflow-hidden';
-                    
-                    const checkBtn = document.createElement('button');
-                    checkBtn.type = 'button';
-                    checkBtn.className = 'w-6 h-6 rounded-lg border flex items-center justify-center transition ' + (task.completed ? 'bg-brand-600 border-brand-600 text-white' : 'border-gray-300 dark:border-gray-600');
-                    checkBtn.onclick = function() { toggleTask(task.id); };
-                    
+                tasks.forEach(function (task) {
+                    const li =
+                        document.createElement("li");
+
+                    li.className =
+                        "flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 transition " +
+                        (task.completed
+                            ? "opacity-60"
+                            : "");
+
+                    const leftDiv =
+                        document.createElement("div");
+
+                    leftDiv.className =
+                        "flex items-center space-x-3 flex-1 overflow-hidden";
+
+                    // Check button
+                    const checkBtn =
+                        document.createElement("button");
+
+                    checkBtn.type = "button";
+
+                    checkBtn.className =
+                        "w-6 h-6 rounded-lg border flex items-center justify-center transition " +
+                        (
+                            task.completed
+                                ? "bg-brand-600 border-brand-600 text-white"
+                                : "border-gray-300 dark:border-gray-600"
+                        );
+
+                    checkBtn.setAttribute(
+                        "aria-label",
+                        task.completed
+                            ? "Mark task incomplete"
+                            : "Mark task complete"
+                    );
+
+                    checkBtn.onclick =
+                        function () {
+                            toggleTask(task.id);
+                        };
+
                     if (task.completed) {
-                        const checkIcon = document.createElement('i');
-                        checkIcon.setAttribute('data-lucide', 'check');
-                        checkIcon.className = 'w-4 h-4';
-                        checkBtn.appendChild(checkIcon);
+                        const checkIcon =
+                            document.createElement("i");
+
+                        checkIcon.setAttribute(
+                            "data-lucide",
+                            "check"
+                        );
+
+                        checkIcon.className =
+                            "w-4 h-4";
+
+                        checkBtn.appendChild(
+                            checkIcon
+                        );
                     }
-                    
-                    const spanText = document.createElement('span');
-                    spanText.className = 'text-sm truncate ' + (task.completed ? 'line-through text-gray-400' : 'text-gray-800 dark:text-gray-200');
-                    spanText.textContent = task.text;
-                    
-                    leftDiv.appendChild(checkBtn);
-                    leftDiv.appendChild(spanText);
-                    
-                    const deleteBtn = document.createElement('button');
-                    deleteBtn.type = 'button';
-                    deleteBtn.className = 'text-gray-400 hover:text-red-500 p-1 transition';
-                    deleteBtn.onclick = function() { deleteTask(task.id); };
-                    
-                    const trashIcon = document.createElement('i');
-                    trashIcon.setAttribute('data-lucide', 'trash-2');
-                    trashIcon.className = 'w-4 h-4';
-                    deleteBtn.appendChild(trashIcon);
-                    
+
+                    // Task text
+                    const spanText =
+                        document.createElement("span");
+
+                    spanText.className =
+                        "text-sm truncate " +
+                        (
+                            task.completed
+                                ? "line-through text-gray-400"
+                                : "text-gray-800 dark:text-gray-200"
+                        );
+
+                    spanText.textContent =
+                        task.text;
+
+                    leftDiv.appendChild(
+                        checkBtn
+                    );
+
+                    leftDiv.appendChild(
+                        spanText
+                    );
+
+                    // Delete button
+                    const deleteBtn =
+                        document.createElement("button");
+
+                    deleteBtn.type = "button";
+
+                    deleteBtn.className =
+                        "text-gray-400 hover:text-red-500 p-1 transition";
+
+                    deleteBtn.setAttribute(
+                        "aria-label",
+                        "Delete task"
+                    );
+
+                    deleteBtn.onclick =
+                        function () {
+                            deleteTask(task.id);
+                        };
+
+                    const trashIcon =
+                        document.createElement("i");
+
+                    trashIcon.setAttribute(
+                        "data-lucide",
+                        "trash-2"
+                    );
+
+                    trashIcon.className =
+                        "w-4 h-4";
+
+                    deleteBtn.appendChild(
+                        trashIcon
+                    );
+
                     li.appendChild(leftDiv);
                     li.appendChild(deleteBtn);
-                    
+
                     taskList.appendChild(li);
                 });
             }
 
-            const pendingTasks = tasks.filter(function(t) { return !t.completed; }).length;
-            taskCount.textContent = pendingTasks + (pendingTasks === 1 ? ' task left' : ' tasks left');
+            const pendingTasks =
+                tasks.filter(
+                    function (task) {
+                        return !task.completed;
+                    }
+                ).length;
+
+            taskCount.textContent =
+                pendingTasks +
+                (
+                    pendingTasks === 1
+                        ? " task left"
+                        : " tasks left"
+                );
+
             lucide.createIcons();
         }
 
-        taskForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const text = taskInput.value.trim();
-            if (text) {
-                tasks.unshift({ id: Date.now(), text: text, completed: false });
-                taskInput.value = '';
+        // -----------------------------
+        // ADD TASK
+        // -----------------------------
+
+        taskForm.addEventListener(
+            "submit",
+            function (event) {
+                event.preventDefault();
+
+                const text =
+                    taskInput.value.trim();
+
+                if (!text) {
+                    return;
+                }
+
+                tasks.unshift({
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                });
+
+                taskInput.value = "";
+
                 saveTasks();
             }
-        });
+        );
+
+        // -----------------------------
+        // COMPLETE / UNCOMPLETE TASK
+        // -----------------------------
 
         function toggleTask(id) {
-            tasks = tasks.map(function(t) {
-                return t.id === id ? Object.assign({}, t, { completed: !t.completed }) : t;
-            });
+            tasks = tasks.map(
+                function (task) {
+                    if (task.id === id) {
+                        return Object.assign(
+                            {},
+                            task,
+                            {
+                                completed:
+                                    !task.completed
+                            }
+                        );
+                    }
+
+                    return task;
+                }
+            );
+
             saveTasks();
         }
+
+        // -----------------------------
+        // DELETE TASK
+        // -----------------------------
 
         function deleteTask(id) {
-            tasks = tasks.filter(function(t) { return t.id !== id; });
+            tasks = tasks.filter(
+                function (task) {
+                    return task.id !== id;
+                }
+            );
+
             saveTasks();
         }
 
-        clearCompletedBtn.addEventListener('click', function() {
-            tasks = tasks.filter(function(t) { return !t.completed; });
-            saveTasks();
-        });
+        // -----------------------------
+        // CLEAR COMPLETED
+        // -----------------------------
 
-        const notesTextarea = document.getElementById('notes-textarea');
-        const saveStatus = document.getElementById('save-status');
-        const clearNotesBtn = document.getElementById('clear-notes');
+        clearCompletedBtn.addEventListener(
+            "click",
+            function () {
+                tasks = tasks.filter(
+                    function (task) {
+                        return !task.completed;
+                    }
+                );
 
-        notesTextarea.value = localStorage.getItem('app_notes') || '';
+                saveTasks();
+            }
+        );
+
+        // -----------------------------
+        // NOTES
+        // -----------------------------
+
+        const notesTextarea =
+            document.getElementById(
+                "notes-textarea"
+            );
+
+        const saveStatus =
+            document.getElementById(
+                "save-status"
+            );
+
+        const clearNotesBtn =
+            document.getElementById(
+                "clear-notes"
+            );
+
+        notesTextarea.value =
+            localStorage.getItem(
+                "app_notes"
+            ) || "";
 
         let saveTimeout;
-        notesTextarea.addEventListener('input', function() {
-            saveStatus.textContent = 'Saving...';
-            clearTimeout(saveTimeout);
-            saveTimeout = setTimeout(function() {
-                localStorage.setItem('app_notes', notesTextarea.value);
-                saveStatus.textContent = 'Saved';
-            }, 500);
-        });
 
-        clearNotesBtn.addEventListener('click', function() {
-            notesTextarea.value = '';
-            localStorage.removeItem('app_notes');
-            saveStatus.textContent = 'Cleared';
-        });
+        notesTextarea.addEventListener(
+            "input",
+            function () {
+                saveStatus.textContent =
+                    "Saving...";
+
+                clearTimeout(saveTimeout);
+
+                saveTimeout = setTimeout(
+                    function () {
+                        localStorage.setItem(
+                            "app_notes",
+                            notesTextarea.value
+                        );
+
+                        saveStatus.textContent =
+                            "Saved";
+                    },
+                    500
+                );
+            }
+        );
+
+        clearNotesBtn.addEventListener(
+            "click",
+            function () {
+                notesTextarea.value = "";
+
+                localStorage.removeItem(
+                    "app_notes"
+                );
+
+                saveStatus.textContent =
+                    "Cleared";
+            }
+        );
+
+        // -----------------------------
+        // START APP
+        // -----------------------------
 
         initTheme();
         renderTasks();
+        switchTab("tasks");
     </script>
 </body>
 </html>
-
